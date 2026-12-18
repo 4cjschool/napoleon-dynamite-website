@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Budget Planner</title>
+  <style>
+    :root { --navy:#163b50; --teal:#267a78; --pale:#eaf2f1; --ink:#24343a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--pale); color:var(--ink); font-family:system-ui, sans-serif; line-height:1.5; }
+    header { background:linear-gradient(120deg,var(--navy),var(--teal)); color:white; padding:2.5rem 1rem; text-align:center; }
+    header a { color:#e5fffa; }
+    main { width:min(900px,92%); margin:2rem auto; }
+    .app-card { background:white; padding:clamp(1.2rem,4vw,2rem); border-radius:18px; box-shadow:0 10px 28px #163b5018; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    label { display:block; font-weight:650; margin-bottom:.35rem; }
+    input { width:100%; border:1px solid #b9c9c9; border-radius:9px; padding:.75rem; font:inherit; }
+    button { border:0; border-radius:9px; background:var(--teal); color:white; padding:.8rem 1.2rem; font-weight:700; cursor:pointer; }
+    button:hover { background:#185c59; }
+    .result { margin-top:1.3rem; padding:1.2rem; background:#edf7f5; border-radius:12px; }
+    .result strong { color:#14514e; }
+    .breakdown { display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; margin-top:1rem; }
+    .tile { background:white; border:1px solid #d8e6e3; padding:.9rem; border-radius:10px; }
+    .tile span { display:block; color:#607277; font-size:.85rem; }
+    .tile b { font-size:1.15rem; }
+    .back { display:inline-block; margin:1rem 0; color:#14514e; }
+    @media(max-width:600px) { .form-grid,.breakdown { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p>YOUR TRAVEL TOOLKIT</p>
+    <h1>Trip Budget Planner</h1>
+    <p>Estimate your trip cost before you go.</p>
+    <a href="scratch.html">Back to the travel page</a>
+  </header>
+  <main>
+    <section class="app-card">
+      <h2>Build your estimate</h2>
+      <p>Enter your expected costs. The planner calculates your estimated total and compares it with your budget.</p>
+      <form id="budgetForm">
+        <div class="form-grid">
+          <div><label for="days">Number of days</label><input id="days" type="number" min="1" max="365" value="5" required></div>
+          <div><label for="people">Number of travelers</label><input id="people" type="number" min="1" max="30" value="1" required></div>
+          <div><label for="transport">Transportation total ($)</label><input id="transport" type="number" min="0" step="0.01" value="350" required></div>
+          <div><label for="lodging">Lodging per night ($)</label><input id="lodging" type="number" min="0" step="0.01" value="120" required></div>
+          <div><label for="food">Food per person per day ($)</label><input id="food" type="number" min="0" step="0.01" value="45" required></div>
+          <div><label for="activities">Activities per person ($)</label><input id="activities" type="number" min="0" step="0.01" value="100" required></div>
+          <div><label for="budget">Your total budget ($)</label><input id="budget" type="number" min="0" step="0.01" value="1500" required></div>
+        </div>
+        <p style="margin-top:1.2rem"><button type="submit">Calculate my trip</button></p>
+      </form>
+      <div class="result" id="result" aria-live="polite">
+        Enter your numbers and select <strong>Calculate my trip</strong>.
+      </div>
+      <div class="breakdown" id="breakdown" aria-live="polite"></div>
+    </section>
+    <a class="back" href="index.html">← Return to the professional résumé</a>
+  </main>
+  <script>
+    const form = document.getElementById('budgetForm');
+    const money = n => n.toLocaleString('en-US', { style:'currency', currency:'USD' });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const days = Number(document.getElementById('days').value);
+      const people = Number(document.getElementById('people').value);
+      const transport = Number(document.getElementById('transport').value);
+      const lodgingRate = Number(document.getElementById('lodging').value);
+      const foodRate = Number(document.getElementById('food').value);
+      const activitiesRate = Number(document.getElementById('activities').value);
+      const budget = Number(document.getElementById('budget').value);
+
+      if (![days, people, transport, lodgingRate, foodRate, activitiesRate, budget].every(Number.isFinite) ||
+          days < 1 || people < 1 || transport < 0 || lodgingRate < 0 || foodRate < 0 || activitiesRate < 0 || budget < 0) {
+        document.getElementById('result').textContent = 'Please enter valid positive numbers (costs and budget can be zero).';
+        return;
+      }
+
+      const lodging = lodgingRate * Math.max(0, days - 1);
+      const food = foodRate * days * people;
+      const activities = activitiesRate * people;
+      const total = transport + lodging + food + activities;
+      const perPerson = total / people;
+      const difference = budget - total;
+      const result = document.getElementById('result');
+      result.innerHTML = `<strong>Estimated trip total: ${money(total)}</strong><br>` +
+        `Estimated cost per traveler: ${money(perPerson)}<br>` +
+        (difference >= 0
+          ? `You are ${money(difference)} under your budget. Nice planning!`
+          : `You are ${money(Math.abs(difference))} over your budget. Consider adjusting your plans.`);
+      document.getElementById('breakdown').innerHTML = `
+        <div class="tile"><span>Transportation</span><b>${money(transport)}</b></div>
+        <div class="tile"><span>Lodging</span><b>${money(lodging)}</b></div>
+        <div class="tile"><span>Food</span><b>${money(food)}</b></div>
+        <div class="tile"><span>Activities</span><b>${money(activities)}</b></div>
+        <div class="tile"><span>Budget</span><b>${money(budget)}</b></div>
+        <div class="tile"><span>Remaining</span><b>${money(difference)}</b></div>`;
+    });
+    form.requestSubmit();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napoleon Dynamite | Professional Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/professional.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Napoleon Dynamite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link active" href="index.html">Résumé</a>
+          <a class="nav-link" href="scratch.html">Travel Page</a>
+          <a class="nav-link" href="app.html">Trip Budget App</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container py-4">
+      <p class="text-uppercase small fw-semibold mb-2">Professional Portfolio</p>
+      <h1 class="display-4 fw-bold">Napoleon Dynamite</h1>
+      <p class="lead col-lg-7">BYU student, aspiring entrepreneur, and highly specialized talent in teamwork, practical problem-solving, and staying focused under pressure.</p>
+      <a class="btn btn-light btn-lg mt-2" href="#resume">View résumé</a>
+    </div>
+  </header>
+
+  <main class="container py-5" id="resume">
+    <div class="row g-4">
+      <section class="col-lg-8">
+        <h2 class="section-title">Résumé</h2>
+        <p class="text-secondary">Sample fictional résumé created for this project. Napoleon Dynamite is a fictional student persona.</p>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Brigham Young University</strong>
+            <span class="text-secondary">2025 – Present</span>
+          </div>
+          <p class="mb-1">Pre-Business</p>
+          <p class="text-secondary">Relevant coursework: Information Systems, Accounting, Business Fundamentals, and Web Development</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Work Experience</h3>
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Farm Operations Assistant — Dynamite Family Farm</strong>
+            <span class="text-secondary">2024 – Present</span>
+          </div>
+          <ul>
+            <li>Assist with daily farm tasks, equipment organization, and basic inventory tracking.</li>
+            <li>Help coordinate chores and complete assigned work independently and on schedule.</li>
+          </ul>
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Recreation & Event Support — Preston Community Events</strong>
+            <span class="text-secondary">Summer 2023 – 2024</span>
+          </div>
+          <ul>
+            <li>Helped prepare event spaces, welcome guests, and keep activities organized.</li>
+            <li>Practiced communication, reliability, and staying calm when plans changed.</li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>Skills</h3>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="skill-pill">Microsoft Excel</span>
+            <span class="skill-pill">HTML & CSS</span>
+            <span class="skill-pill">Basic JavaScript</span>
+            <span class="skill-pill">Teamwork</span>
+            <span class="skill-pill">Farm equipment basics</span>
+            <span class="skill-pill">Creative problem-solving</span>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Projects & Achievements</h3>
+          <ul>
+            <li><strong>Personal Web Development Project</strong> — Built a multi-page travel website featuring a résumé, custom HTML/CSS page, and interactive trip budget calculator.</li>
+            <li><strong>Independent Creative Projects</strong> — Developed original ideas for community activities and small business concepts.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="col-lg-4">
+        <div class="contact-card">
+          <h3>Profile</h3>
+          <p>Curious and determined student who enjoys hands-on projects, learning new skills, and finding unconventional solutions to everyday challenges.</p>
+          <hr>
+          <h4>Career Interests</h4>
+          <p>Entrepreneurship, business operations, and technology.</p>
+          <h4>Personal Motto</h4>
+          <p>“Do the best you can with what you have.”</p>
+          <h4>Contact</h4>
+          <p class="mb-1">Email: napoleon.dynamite@example.com</p>
+          <p class="mb-0">Location: Preston, Idaho</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© <span id="year"></span> Napoleon Dynamite</span>
+      <span><a class="footer-link" href="scratch.html">Explore my travel page</a> · <a class="footer-link" href="app.html">Try the trip budget app</a></span>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
